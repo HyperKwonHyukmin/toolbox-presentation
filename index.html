@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>생산 현장에 구조공학이 필요한 이유</title>
+<!--
+  이 자료의 목적은 "왜 필요한가"를 설득하는 것이다. 왜 필요한가(3~6) → 왜 지금(7, 8) → 왜 우리(9, 10) → 무엇을 하자(11~14).
+  앱 설명은 11장 한 장만 둔다. 나머지는 질의응답(본문 뒤)과 발표자 창(notes.js)에 있다.
+  넘기기: → / Space / 화면 오른쪽 누르기, 되돌리기: ← / 화면 왼쪽 누르기, 전체 화면: F
+  발표자 창: N, 직접 시연: D(11장), 질의응답: Q(다시 누르면 본문으로). 가입자 수 같은 값은 settings.js 에서 고친다.
+-->
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main class="stage" id="stage">
+
+<section class="slide cover" data-name="표지">
+  <p class="brand"><img src="mark.png" alt="">Hi-TESS</p>
+  <h1>현장 사람들도<br>쓰는 Hi-TESS로</h1>
+  <p class="sub">왜 현장 플랫폼으로 가야 하는가,<br>ToolBox(가칭) 시범 운영 제안</p>
+  <p class="who">구조시스템연구실 권혁민 책임연구원<br><span data-set="presented"></span></p>
+  <img class="photo" src="img/cover.webp" alt="도크 바닥에 서 있는 철판 한 장">
+</section>
+
+<section class="slide" data-name="한 장 요약">
+  <h2>Hi-TESS는 이제 현장 사람들도 쓰는 플랫폼으로 가야 한다</h2>
+  <dl class="sum">
+    <div><dt>왜 현장인가</dt><dd>사람은 바뀌는데, 작업 직전에 확인할 수단이 없다<small>조선업 인력 중 이주노동자 비중. 2007년에는 3.2%였다</small></dd><b>22.7%</b></div>
+    <div><dt>무엇부터인가</dt><dd>중대재해 넷 중 하나는 힘과 균형의 문제였다<small>조선업 중대재해 253건 가운데 작업 전에 따져 볼 수 있는 사고</small></dd><b>71건</b></div>
+    <div><dt>왜 우리인가</dt><dd>계산과 근거, 알릴 통로를 연구실이 이미 갖고 있다<small>현장 작업 질문에 맞춰 만든 시제품</small></dd><b>18개</b></div>
+    <div class="hi"><dt>무엇을 하자는가</dt><dd>현장 부서 한 곳에서 써 보고 계속할지 정한다<small>전문 연구원의 검토를 거친 대표 주제부터</small></dd><b>90일</b></div>
+  </dl>
+</section>
+
+<section class="slide" data-part="1" data-name="사람이 바뀌고 있다">
+  <h2>말로 전하던 요령에 기대기가 점점 어려워진다</h2>
+  <div class="ppl">
+    <figure><figcaption>조선업 인력 중 이주노동자 비중</figcaption><div class="bars"><p style="--h:52px"><b>3.2%</b><i></i><span>2007년</span></p><p style="--h:368px"><b>22.7%</b><i class="now"></i><span>2024년</span></p></div><strong>다섯 명 중<br>한 명 이상</strong></figure>
+    <figure><figcaption>조선업 사고 재해자의 근속 기간, 2023년</figcaption><div class="ten"><p class="a" style="flex:38.8"><b>39%</b>6개월 미만</p><p style="flex:31.3"><b>31%</b>6개월~10년</p><p style="flex:29.9"><b>30%</b>10년 이상</p></div><p class="say">열 명 중 네 명이<br>입사한 지 6개월이 안 됐다</p></figure>
+  </div>
+  <p class="so">말과 경력이 달라도 전해지려면, 눈으로 보고 직접 해 보는 방식이어야 한다</p>
+  <p class="src">왼쪽: 한국조선해양플랜트협회(헤럴드경제 2026. 3. 19.). 오른쪽: 고용노동부 2023 산업재해현황분석, 선박건조 및 수리업의 업무상사고 1,652명.</p>
+</section>
+
+<section class="slide" data-part="1" data-name="제도와 회사">
+  <h2>회사는 안전에 투자하고, 제도는 작업 전 확인을 요구한다</h2>
+  <ol class="line">
+    <li><em>2025년 9월</em><b>회사가 안전에<br>3조 5,000억 원</b><p>HD현대가 조선 부문에 2030년까지 쓰겠다고 밝힌 안전 예산</p></li>
+    <li><em>2026년 3월</em><b>정부가 조선업을<br>따로 짚었다</b><p>고위험 작업이 많고 저숙련, 외국인 노동자도 늘었다고 발표</p></li>
+    <li><em>2026년 11월</em><b>위험성평가 지침<br>전부 개정</b><p>첫 작업을 시작하기 전에 평가하고, 결과를 작업 전에 알린다</p></li>
+    <li class="hi"><em>2027년 1월 1일</em><b>의무를 어기면<br>과태료</b><p>상시근로자 50인 이상 사업장부터 시행</p></li>
+  </ol>
+  <p class="so">“무엇을 어떻게 확인했나”에 답할 거리가 현장에 필요해진다</p>
+  <p class="src">한국경제(2025. 9. 4.), 고용노동부 보도자료(2026. 3. 9., 2026. 11. 4.). ToolBox가 위험성평가를 대신하지는 않는다. 평가할 때 확인할 거리를 준다.</p>
+</section>
+
+<section class="slide" data-part="1" data-name="지금 있는 수단">
+  <h2>지금 있는 수단은 작업 직전, 그 자리의 질문에 답하지 못한다</h2>
+  <table class="gap"><thead><tr><th></th><th>작업 직전에 볼 수 있나</th><th>내 조건으로 따져 보나</th><th>왜 위험한지 보이나</th></tr></thead><tbody>
+    <tr><th>안전교육, 사고 사례집</th><td><i class="d f"></i>바로 볼 수 있다</td><td><i class="d n"></i>조건을 바꿀 수 없다</td><td><i class="d h"></i>사고 경위까지</td></tr>
+    <tr><th>지침과 규정</th><td><i class="d f"></i>바로 볼 수 있다</td><td><i class="d h"></i>직접 대입해 셈한다</td><td><i class="d n"></i>기준만 있다</td></tr>
+    <tr><th>연구실 구조검토</th><td><i class="d n"></i>의뢰하고 기다린다</td><td><i class="d f"></i>정확히 따진다</td><td><i class="d f"></i>보고서로 설명한다</td></tr>
+    <tr><th>WorkBench</th><td><i class="d n"></i>설계 자료가 있어야 한다</td><td><i class="d f"></i>정확히 따진다</td><td><i class="d f"></i>해석 결과로 보인다</td></tr>
+    <tr class="hi"><th>현장에 필요한 것</th><td><i class="d f"></i>그 자리에서 바로 연다</td><td><i class="d f"></i>내 조건을 넣어 본다</td><td><i class="d f"></i>눈으로 보고 안다</td></tr>
+  </tbody></table>
+  <p class="src">발표자가 정리한 비교다. ToolBox(가칭)도 정해진 주제 안에서만 답하고, 구조검토를 대신하지 않는다.</p>
+</section>
+
+<section class="slide" data-part="1" data-name="Hi-TESS의 다음 사용자">
+  <h2>그 자리를 Hi-TESS가 맡으려면 현장 사람들도 쓸 수 있어야 한다</h2>
+  <div class="use">
+    <div class="rate"><h3>최근 현장 근무자 가입률</h3><p><span data-set="fieldRateBasis"></span></p><div class="bars" data-rate></div><p class="all">누적 가입자 <b data-set="signups"></b> <span data-date="signupsDate"></span></p></div>
+    <figure><figcaption>한 달 실행 횟수</figcaption><div class="bars"><p style="--h:178px"><b>664</b><i></i><span>5월</span></p><p style="--h:369px"><b>1,377</b><i class="now"></i><span>10월</span></p></div></figure>
+    <figure><figcaption>한 번이라도 돌린 사람</figcaption><div class="bars"><p style="--h:178px"><b>38명</b><i></i><span>5월</span></p><p style="--h:178px"><b>38명</b><i class="now"></i><span>10월</span></p></div></figure>
+  </div>
+  <p class="so">현장에서 가입해도 설계 자료가 없으면 할 일이 없다. 설계 자료 없이 쓸 것이 먼저 필요하다</p>
+  <p class="src">가입률은 회사 기록, 나머지는 WorkBench 월간 사용 리포트(10월은 30일 오후까지). 뒤의 두 그림은 5월 높이를 같게 맞췄다.</p>
+</section>
+
+<section class="slide" data-part="2" data-name="확인하지 않은 작업">
+  <h2>버티는지 확인하지 않은 작업에서 사람이 숨졌다</h2>
+  <div class="cases">
+    <figure><img src="img/apps/plank.webp" alt=""><figcaption><b>몇 kg까지 싣는지<br>정해 두지 않았다</b><p>발판 자재가 쌓인 작업대가 무너져 3명이 20m 아래로 떨어지고 1명이 숨졌다.</p><span>국내 조선소, 2014년 3월</span></figcaption></figure>
+    <figure><img src="img/apps/sling.webp" alt=""><figcaption><b>모서리 보호대도<br>작업계획서도 없었다</b><p>벨트가 끊어지면서 약 3톤 구조물이 떨어져 1명이 숨졌다.</p><span>국내 조선소, 2014년 10월</span></figcaption></figure>
+    <figure><img src="img/apps/dog-piece.webp" alt=""><figcaption><b>블록을 받치면서<br>작업계획서가 없었다</b><p>받치던 용접부가 끊어져 약 19.4톤 블록에 1명이 깔려 숨졌다.</p><span>국내 조선소, 2018년 8월</span></figcaption></figure>
+    <figure class="hi"><img src="img/apps/tack-weld.webp" alt=""><figcaption><b>가용접이 세워 둘<br>것으로 여겼다</b><p>빔을 잡던 클램프를 풀자 가용접이 터져 1명이 숨지고 1명이 다쳤다.</p><span>해외 사례, 2021년 게시</span></figcaption></figure>
+  </div>
+  <p class="so">네 작업 모두 시작하기 전에 물었어야 할 것은 하나다. 얼마나 버티나</p>
+  <p class="src">한국산업안전보건공단 조선업 중대재해 사례집(2018), 영국 Energy Institute Toolbox(2021). 그림은 비슷한 작업을 그린 것이고 사고 현장이 아니다.</p>
+</section>
+
+<section class="slide" data-part="2" data-name="253건 가운데 71건">
+  <h2>조선업 중대재해 253건 중 71건은 힘과 균형의 문제였다</h2>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="key"><b>71건, 28%</b>힘이나 균형으로 따져 볼 수 있는 사고<br><span>나머지 182건은 화재, 질식, 충돌처럼 이 방법으로 따질 수 없다</span></p>
+  <ol class="kinds">
+    <li><span>세워 두거나 잡아 둔 부재가 넘어짐</span><i style="width:240px"></i><b>12</b></li>
+    <li><span>벨트나 와이어가 끊어지거나 빠짐</span><i style="width:240px"></i><b>12</b></li>
+    <li><span>무게중심이 옮겨 넘어짐</span><i style="width:180px"></i><b>9</b></li>
+    <li><span>용접으로 붙여 둔 것이 떨어짐</span><i style="width:180px"></i><b>9</b></li>
+    <li><span>발판, 난간, 작업대가 못 버팀</span><i style="width:160px"></i><b>8</b></li>
+    <li><span>클램프, 러그 같은 걸이가 빠짐</span><i style="width:100px"></i><b>5</b></li>
+    <li><span>줄이 끊어지거나 물건이 튕김</span><i style="width:100px"></i><b>5</b></li>
+    <li><span>장비가 넘어짐</span><i style="width:80px"></i><b>4</b></li>
+    <li><span>굴러가거나 더미가 무너짐</span><i style="width:80px"></i><b>4</b></li>
+    <li><span>사다리</span><i style="width:60px"></i><b>3</b></li>
+  </ol>
+  <p class="so">구조공학이 도울 수 있는 자리가 넷 중 하나가 넘는다</p>
+  <p class="src">한국산업안전보건공단 조선업 중대재해 사례집(2018), 2008~2017년 목록. 한 줄 설명만 보고 직접 나눈 분류다. 점 하나가 한 건이다.</p>
+</section>
+
+<section class="slide" data-part="2" data-name="감이 틀리는 곳">
+  <h2>감으로는 맞히기 어려운 것들이 있다</h2>
+  <div class="guess">
+    <div><img src="img/apps/untack.webp" alt=""><h3>용접점이 많으면<br>더 버틸까</h3><ul><li class="lo"><span>한쪽에 6점</span><i style="width:255px"></i><b>8.6kgf</b></li><li><span>양쪽에 1점씩</span><i style="width:400px"></i><b>13.5kgf</b></li></ul></div>
+    <div><img src="img/apps/rail.webp" alt=""><h3>붙여 둔 난간이면<br>기대도 될까</h3><ul><li class="lo"><span>가용접 4점이 버티는 힘</span><i style="width:249px"></i><b>23kgf</b></li><li><span>80kg인 사람이 기대는 힘</span><i style="width:400px"></i><b>37kgf</b></li></ul></div>
+    <div><img src="img/apps/prop.webp" alt=""><h3>같은 받침대면<br>같은 무게를 받칠까</h3><ul><li class="lo"><span>위아래에 각목을 대면</span><i style="width:87px"></i><b>1.0톤</b></li><li><span>위아래 판을 잡아 주면</span><i style="width:400px"></i><b>4.6톤</b></li></ul></div>
+  </div>
+  <p class="so">셋 다 눈으로는 구별되지 않는다. 계산하거나 시험해 봐야 보인다</p>
+  <p class="src">위 둘은 시제품의 손계산(참고용), 셋째는 4m 받침대를 90번 눌러 본 시험의 평균(한국안전학회지 30권 2호, 2015). 조건은 발표자 창에 있다.</p>
+</section>
+
+<section class="slide" data-part="3" data-name="연구실이 가진 것">
+  <h2>이 일에 필요한 재료를 연구실이 이미 갖고 있다</h2>
+  <div class="have">
+    <div><h3>계산하고 검증하는 능력</h3><b>76건</b><p>가용접 앱 하나를 해석과 견준 횟수. 용접 위치와 미는 방향을 바꿔 가며 확인했다</p></div>
+    <div><h3>출처를 확인한 근거</h3><b>182건</b><p>사고 99건, 지침과 규정 52건, 논문과 시험 31건을 작업별로 묶어 두었다</p></div>
+    <div><h3>현장에 알릴 통로</h3><b>공식 웹</b><p>2026년 11월 30일에 열었다. 가입과 문의 창구를 그대로 쓸 수 있다</p></div>
+  </div>
+  <div class="strip"><img src="img/apps/tack-weld.webp" alt=""><img src="img/apps/tack-hang.webp" alt=""><img src="img/apps/untack.webp" alt=""><img src="img/apps/dog-piece.webp" alt=""><img src="img/apps/cut-off.webp" alt=""><img src="img/apps/cut-tip.webp" alt=""><img src="img/apps/pull.webp" alt=""><img src="img/apps/snap-back.webp" alt=""><img src="img/apps/sling.webp" alt=""><img src="img/apps/pipe-fill.webp" alt=""><img src="img/apps/prop.webp" alt=""><img src="img/apps/dunnage.webp" alt=""><img src="img/apps/stack.webp" alt=""><img src="img/apps/lean.webp" alt=""><img src="img/apps/plank.webp" alt=""><img src="img/apps/cover.webp" alt=""><img src="img/apps/rail.webp" alt=""><img src="img/apps/lifeline.webp" alt=""></div>
+  <p class="src">위 그림은 현장 작업 질문 18개로 만든 시제품이다. 분야별 전문 연구원의 검토와 실제 Nastran 확인은 아직 받지 않았다.</p>
+</section>
+
+<section class="slide demo" data-part="3" data-name="시연: 이 가용접, 버틸까">
+  <h2>사고 사례를 보고 바로 직접 밀어 본다</h2>
+  <ol class="steps"><li>사고 사례를 고른다</li><li>그 자리에서 앱을 연다</li><li>한쪽에 6점<b class="red">8.6kgf</b></li><li>양쪽에 1점씩<b>13.5kgf</b></li></ol>
+  <p class="learn" data-step="3">점 수보다<br>붙이는 위치가 중요하다</p>
+  <button type="button" class="live" data-live>직접 시연 열기</button>
+  <div class="cam" aria-hidden="true"><img src="img/demo1.webp" alt=""><video muted playsinline preload="auto" poster="img/push-6.webp" src="media/push-6.mp4"></video><video muted playsinline preload="auto" poster="img/push-2.webp" src="media/push-2.mp4"></video><i class="ring"></i></div>
+  <p class="src">판 12t × 1,500 × 2,000, 각장 5mm, 약한 쪽으로 밀 때. 원리를 보여 주는 예시이고 사고를 재현한 것이 아니다.</p>
+</section>
+
+<section class="slide" data-part="4" data-name="달라지는 것">
+  <h2>작업 전에 “왜 위험한지”를 서로 말할 수 있게 된다</h2>
+  <table class="gain"><thead><tr><th></th><th>기대하는 변화</th><th>시범에서 확인할 것</th></tr></thead><tbody>
+    <tr><th>작업자</th><td>시작하기 전에 밀어 보고, 애매하면 묻는다</td><td>다음 비슷한 작업 때 스스로 다시 여는가</td></tr>
+    <tr><th>안전 담당</th><td>작업 전 회의와 교육에서 위험을 눈으로 보여 준다</td><td>본 사람이 무엇을 더 확인할지 말하는가</td></tr>
+    <tr><th>연구실</th><td>현장이 실제로 무엇을 묻는지 알게 된다</td><td>어떤 질문과 조건이 들어오는가</td></tr>
+    <tr><th>회사</th><td>작업 전에 무엇을 확인했는지 말할 근거가 는다</td><td>지금 위험성평가 절차와 부딪치지 않는가</td></tr>
+  </tbody></table>
+  <div class="no"><h3>약속하지 않는 것</h3><p>사고가 몇 퍼센트 준다는 것</p><p>작업을 해도 된다는 승인</p></div>
+</section>
+
+<section class="slide" data-part="4" data-name="90일 시범">
+  <h2>크게 벌이지 않고 90일만 써 보고 정한다</h2>
+  <ol class="plan"><li><em>1~30일</em><b>고르고 검토한다</b><span>현장 부서 한 곳, 대표 주제 3개.<br>전문 연구원이 계산을 검토한다</span></li><li><em>31~60일</em><b>그 부서에만 연다</b><span>작업 전 회의와 교육에서 쓴다.<br>잘못 읽은 결과를 모아 고친다</span></li><li><em>61~90일</em><b>계속할지 정한다</b><span>확대, 수정, 보류 가운데 고른다.<br>쓸 이유가 없으면 접는다</span></li></ol>
+  <div class="test"><span>판단 기준</span><b>다음 비슷한 작업 때 스스로 다시 열었는가</b></div>
+  <p class="src">90일은 승인 뒤 권장 기간이다. 목표 숫자는 시작 전에 참여 부서와 정한다.</p>
+</section>
+
+
+<section class="slide qa" data-name="사고 71건의 분류">
+  <h2>사고 71건의 분류</h2>
+  <table class="acc"><thead><tr><th>사고 유형</th><th>건수</th><th>작업 전 질문</th></tr></thead><tbody>
+    <tr><th>세워 두거나 잡아 둔 부재가 넘어짐</th><td>12</td><td>이 가용접, 버틸까</td></tr>
+    <tr><th>벨트나 와이어가 끊어지거나 빠짐</th><td>12</td><td>이 줄, 이 각도로 들어도 되나</td></tr>
+    <tr><th>자르거나 들다가 무게중심이 옮겨 넘어짐</th><td>9</td><td>자르면 어느 쪽으로 넘어갈까</td></tr>
+    <tr><th>용접으로 붙여 둔 것이 떨어짐</th><td>9</td><td>가용접만 하고 크레인 놓아도 되나</td></tr>
+    <tr><th>발판, 난간, 작업대가 못 버팀</th><td>8</td><td>이 발판, 몇 명까지</td></tr>
+    <tr><th>팽팽한 줄이 끊어지거나 물건이 튕김</th><td>5</td><td>이 줄이 끊어지면 어디까지 튀나</td></tr>
+    <tr><th>걸이 도구, 장비 전도, 더미 무너짐, 사다리</th><td>16</td><td>일부만 다룬다</td></tr>
+  </tbody></table>
+  <p class="src">한국산업안전보건공단, 조선업 중대재해 사례집(2018), 2008~2017년 253건. 사고 원인을 확인한 분류는 아니다.</p>
+</section>
+
+<section class="slide qa" data-name="답할 수 있는 범위">
+  <h2>답할 수 없는 것도 결과 옆에 함께 띄운다</h2>
+  <dl class="ui">
+    <div><dt>안 본 것이 무엇인지</dt><dd><img src="img/ui-scope.webp" alt="천천히 밀 때 넘어가는 것만 봤습니다. 안 본 것: 용접 결함, 부딪히는 힘"></dd></div>
+    <div><dt>안전율을 얼마로 넣었는지</dt><dd><img src="img/ui-factor.webp" alt="안전율 3. 버티는 쪽 13.5kgf 나누기 3은 4.5kgf, 걸리는 쪽 3.0kgf"></dd></div>
+    <div><dt>작업 승인이 아니라는 것</dt><dd><img class="s" src="img/ui-ref.webp" alt="참고용 계산, 작업 승인 아님"></dd></div>
+  </dl>
+  <p class="src">앱 화면에서 그대로 잘라 온 것이다(이 가용접, 버틸까).</p>
+</section>
+
+
+<section class="slide qa" data-name="운영 방식 비교">
+  <h2>따로 두는 쪽이 현장에서 열기 쉽다</h2>
+  <table class="opt"><thead><tr><th>놓을 자리</th><th>좋은 점</th><th>걸리는 점</th></tr></thead><tbody>
+    <tr><th>WorkBench 안</th><td>기존 사용자가 바로 쓴다</td><td>현장 PC마다 설치해야 한다</td></tr><tr><th>공식 웹의 한 코너</th><td>처음 놓기가 쉽다</td><td>웹을 고칠 때마다 함께 묶인다</td></tr><tr class="hi"><th>독립 플랫폼</th><td>설치 없이 열고 따로 고친다</td><td>새 주소를 따로 알려야 한다</td></tr>
+  </tbody></table>
+  <p class="src">회원, 문의, 통계는 기존 것을 먼저 쓴다. 별도 서버는 지금 정하지 않는다.</p>
+</section>
+
+<section class="slide qa" data-name="휴대폰으로 되나">
+  <h2>지금은 PC에서 열고, 휴대폰은 시범에서 보고 정한다</h2>
+  <table class="opt"><thead><tr><th>여는 곳</th><th>지금</th><th>시범에서 볼 것</th></tr></thead><tbody>
+    <tr class="hi"><th>PC</th><td>설치 없이 브라우저로 연다</td><td>현장 사무실의 사내망 PC에서 잘 열리는가</td></tr><tr><th>휴대폰</th><td>아직 안 된다</td><td>현장에서 실제로 어떤 기기로 여는가</td></tr>
+  </tbody></table>
+</section>
+
+
+<section class="slide qa" data-name="효과를 재는 법">
+  <h2>효과는 사고 감소가 아니라 다시 여는지로 잰다</h2>
+  <table class="opt"><thead><tr><th>세는 것</th><th>쓰는 법</th></tr></thead><tbody><tr class="hi"><th>다음 비슷한 작업 때 스스로 다시 연 사람</th><td>교육 때 함께 연 것은 뺀다</td></tr><tr><th>첫 방문에서 앱까지 연 사람</th><td>읽기만 하고 나간 사람과 나눈다</td></tr><tr><th>결과를 작업 허가로 잘못 읽은 일</th><td>중대한 사례가 나오면 그 앱을 닫고 고친다</td></tr></tbody></table>
+</section>
+
+<section class="slide qa" data-name="앱 18개">
+  <h2>작업 질문 18개</h2>
+  <div class="wall">
+    <figure><img src="img/apps/tack-weld.webp" alt=""><figcaption>이 가용접, 버틸까</figcaption></figure>
+    <figure><img src="img/apps/tack-hang.webp" alt=""><figcaption>가용접만 하고 크레인 놓아도 되나</figcaption></figure>
+    <figure><img src="img/apps/untack.webp" alt=""><figcaption>몇 점째에 넘어갈까</figcaption></figure>
+    <figure><img src="img/apps/dog-piece.webp" alt=""><figcaption>이 피스, 버틸까</figcaption></figure>
+    <figure><img src="img/apps/cut-off.webp" alt=""><figcaption>어디까지 자르면 꺾일까</figcaption></figure>
+    <figure><img src="img/apps/cut-tip.webp" alt=""><figcaption>자르면 어느 쪽으로 넘어갈까</figcaption></figure>
+    <figure><img src="img/apps/pull.webp" alt=""><figcaption>여기 걸고 당겨도 되나</figcaption></figure>
+    <figure><img src="img/apps/snap-back.webp" alt=""><figcaption>이 줄이 끊어지면 어디까지 튀나</figcaption></figure>
+    <figure><img src="img/apps/sling.webp" alt=""><figcaption>이 줄, 이 각도로 들어도 되나</figcaption></figure>
+    <figure><img src="img/apps/pipe-fill.webp" alt=""><figcaption>물 채우면 몇 배</figcaption></figure>
+    <figure><img src="img/apps/prop.webp" alt=""><figcaption>이 받침대, 몇 톤까지</figcaption></figure>
+    <figure><img src="img/apps/dunnage.webp" alt=""><figcaption>받침목 어디에 놓을까</figcaption></figure>
+    <figure><img src="img/apps/stack.webp" alt=""><figcaption>몇 단까지 쌓아도 되나</figcaption></figure>
+    <figure><img src="img/apps/lean.webp" alt=""><figcaption>벽에 그냥 세워 둬도 되나</figcaption></figure>
+    <figure><img src="img/apps/plank.webp" alt=""><figcaption>이 발판, 몇 명까지</figcaption></figure>
+    <figure><img src="img/apps/cover.webp" alt=""><figcaption>이 덮개, 밟아도 되나</figcaption></figure>
+    <figure><img src="img/apps/rail.webp" alt=""><figcaption>이 난간, 기대도 되나</figcaption></figure>
+    <figure><img src="img/apps/lifeline.webp" alt=""><figcaption>이 구명줄, 걸어도 되나</figcaption></figure>
+  </div>
+</section>
+
+</main>
+<div class="livebox" id="livebox" hidden><div class="lbar"><b>시연</b><span>① [한쪽에 6점을 붙이고 밀어 보기] ② 8.6kgf 확인 ③ [양쪽에 1점씩] ④ [오른쪽으로 밀기]</span><button type="button" data-close>발표로 돌아가기</button></div><iframe id="live" title="ToolBox 시연"></iframe></div>
+<script src="settings.js"></script>
+<script src="notes.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
