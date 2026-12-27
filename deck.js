@@ -1,4 +1,4 @@
-// 넘기기, 발표자 창, 직접 시연
+// 넘기기, 발표자 창, 실제 프로그램 연결(settings.js 의 demo 를 채웠을 때만)
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = window.DECK, NOTES = window.NOTES;
   const slides = $$('.slide'), main = slides.filter((s) => !s.classList.contains('qa')).length;
@@ -35,10 +35,10 @@
   const jump = (k) => { i = Math.max(0, Math.min(slides.length - 1, k)); step = 0; paint(); };
   const ask = () => { if (i < main) { back = i; jump(main); } else jump(back); };
 
-  // 실제 프로그램: 발표 화면 위에 띄운다. 닫아도 보던 장에 그대로 있다
+  // 실제 프로그램: settings.js 의 demo 가 비어 있으면 버튼도 D 단축키도 없다. 채우면 발표 화면 위에 띄운다. 닫아도 보던 장에 그대로 있다
   const box = $('#livebox'), frame = $('#live');
-  const live = (on) => { box.hidden = !on; if (on) { if (!t0) t0 = Date.now(); frame.src = D.demo + (D.first || 'index.html'); frame.focus(); } else { frame.src = 'about:blank'; window.focus(); } };
-  $('[data-live]').onclick = () => live(true); $('[data-close]').onclick = () => live(false);
+  const live = (on) => { if (on && !D.demo) return; box.hidden = !on; if (on) { if (!t0) t0 = Date.now(); frame.src = D.demo; frame.focus(); } else { frame.src = 'about:blank'; window.focus(); } };
+  $('[data-live]').hidden = !D.demo; $('[data-live]').onclick = () => live(true); $('[data-close]').onclick = () => live(false);
 
   // 발표자 창
   const mm = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
