@@ -1,48 +1,44 @@
 // 넘기기, 발표자 창, 직접 시연
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = window.DECK, NOTES = window.NOTES;
-  const slides = $$('.slide'), main = slides.filter((s) => !s.classList.contains('qa')).length, demo = $('.demo'), at = slides.indexOf(demo);
+  const slides = $$('.slide'), main = slides.filter((s) => !s.classList.contains('qa')).length;
   let i = 0, step = 0, back = 0, notes = null, t0 = 0;
 
   // settings.js 의 값. 비어 있으면 채울 칸으로 보인다
   const todo = (t) => '<span class="blank">' + t + '</span>', text = (v) => Object.assign(document.createElement('i'), { textContent: v }).innerHTML;
-  for (const e of $$('[data-set]')) e.innerHTML = D[e.dataset.set] ? text(D[e.dataset.set]) : todo(e.dataset.set === 'fieldRateBasis' ? '무엇의 비율인지 입력' : '회사 PC에서 입력');
+  for (const e of $$('[data-set]')) e.innerHTML = D[e.dataset.set] ? text(D[e.dataset.set]) : todo(e.dataset.set === 'joinsBasis' ? '기준 입력' : '회사 PC에서 입력');
   for (const e of $$('[data-date]')) e.innerHTML = D[e.dataset.date] ? '(' + text(D[e.dataset.date]) + ' 기준)' : todo('기준일 입력');
-  // 6장 가입률 막대. 값이 빈 달은 점선 칸으로 보인다
-  const rate = (D.fieldRate ?? []).slice(-4).map(([m, v]) => [m, parseFloat(v)]), top = Math.max(...rate.map(([, v]) => v || 0), 0.001);
-  $('[data-rate]').innerHTML = rate.map(([m, v], k) => { const ok = Number.isFinite(v); return '<p class="' + (ok ? '' : 'nil') + '" style="--h:' + (ok ? Math.max(4, Math.round((v / top) * 230)) : 130) + 'px"><b>' + (ok ? v + '%' : todo('입력')) + '</b><i class="' + (k === rate.length - 1 ? 'now' : '') + '"></i><span>' + text(m) + '</span></p>'; }).join('');
-  const PARTS = ['왜 현장인가', '무엇부터인가', '왜 우리인가', '무엇을 하자는가'];
+  // 2장: 달마다 새 가입자와 그중 현장부서. 사람 수를 적으면 막대는 현장부서 가입자 수, '32%'처럼 비율만 적으면 막대도 비율이다. 늘지 않은 값이면 제목이 '늘고 있다'를 쓰지 않는다
+  const num = (v) => parseFloat(String(v ?? '').replace(/,/g, '')), joins = (D.joins ?? []).slice(-6).map(([m, a, b]) => { const p = /%/.test(b), n = num(a), f = num(b); return { m, n: p ? NaN : n, f: p ? NaN : f, r: p ? f : n > 0 ? (f / n) * 100 : NaN }; });
+  const done = joins.filter((x) => Number.isFinite(x.r)), sum = (k) => done.reduce((a, x) => a + x[k], 0), exact = done.length > 0 && done.every((x) => x.n > 0), all = !done.length ? NaN : exact ? (sum('f') / sum('n')) * 100 : done.at(-1).r, had = Number.isFinite(all), pc = (v) => Math.round(v) + '%', val = (x) => (exact ? x.f : x.r), peak = Math.max(...done.map(val), 1), up = done.length < 2 || val(done.at(-1)) > val(done[0]);
+  $('[data-join-title]').textContent = up ? '최근 현장부서에서 Hi-TESS 가입이 늘고 있다' : '최근 Hi-TESS에 새로 가입한 100명 중 ' + Math.round(all) + '명은 현장부서다';
+  $('[data-join-unit]').textContent = !had || exact ? '달마다 새로 가입한 현장부서 사람 수' : '달마다 새 가입자 중 현장부서 비율';
+  $('[data-join-total]').innerHTML = had ? pc(all) : todo('비율 입력'); $('[data-join-share]').innerHTML = '<i style="width:' + (had ? all : 30) + '%"></i>'; $('[data-join-share]').classList.toggle('nil', !had);
+  $('[data-join-count]').innerHTML = exact ? '새 가입자 ' + sum('n').toLocaleString() + '명 가운데 <b>' + sum('f').toLocaleString() + '명</b>' : had ? text(done.at(-1).m) + ' 기준' : '새 가입자 ' + todo('입력') + ' 가운데 ' + todo('입력');
+  $('[data-join-bars]').innerHTML = joins.map((x, k) => { const ok = Number.isFinite(x.r); return '<p class="' + (ok ? '' : 'nil') + '" style="--h:' + (ok ? Math.max(4, Math.round((val(x) / peak) * 360)) : 200) + 'px"><b>' + (ok ? (exact ? x.f.toLocaleString() + '명' : pc(x.r)) : todo('입력')) + '</b><i class="' + (k === joins.length - 1 ? 'now' : '') + '"></i><span>' + text(x.m) + '</span></p>'; }).join('');
+  const PARTS = ['왜 현장인가', '무엇부터인가', '앞으로의 Hi-TESS'];
   for (const s of $$('[data-part]')) s.insertAdjacentHTML('beforeend', '<div class="parts">' + PARTS.map((t, k) => (k + 1 === +s.dataset.part ? '<b>' + t + '</b>' : '<span>' + t + '</span>')).join('') + '</div>');
   slides.forEach((s, k) => s.insertAdjacentHTML('beforeend', '<div class="pg">' + (k < main ? k + 1 : '질의 ' + (k - main + 1)) + '</div>'));
 
-  // 시연 화면을 비추는 자리: [왼쪽, 위, 폭](1280×720 화면 기준). 둘째는 누를 단추에 테두리, 셋째와 넷째는 녹화
-  const CAM = [[226, 100, 1054], [592, 157, 668]], RING = [834, 417, 283, 44], W = 1160, shot = $('.cam img'), clips = $$('.cam video'), ring = $('.ring');
-  function show(k, play) {
-    const [x, y, w] = CAM[Math.min(k, 1)], u = W / w; shot.style.transform = 'translate(' + -x * u + 'px,' + -y * u + 'px) scale(' + 1280 / w + ')';
-    ring.classList.toggle('on', k === 1); Object.assign(ring.style, { left: (RING[0] - x) * u - 8 + 'px', top: (RING[1] - y) * u - 8 + 'px', width: RING[2] * u + 16 + 'px', height: RING[3] * u + 16 + 'px' });
-    clips.forEach((v, j) => { const on = k === j + 2; v.classList.toggle('on', on); v.pause(); if (on && play) { v.currentTime = 0; v.play().catch(() => {}); } else if (on && v.duration) v.currentTime = v.duration - 0.03; });
-    $$('.steps li').forEach((e, j) => { e.classList.toggle('on', j <= k); e.classList.toggle('cur', j === k); });
-  }
-
-  const steps = (s) => (s === demo ? 3 : Math.max(0, ...$$('[data-step]', s).map((e) => +e.dataset.step)));
+  const steps = (s) => Math.max(0, ...$$('[data-step]', s).map((e) => +e.dataset.step));
   const last = () => (i < main ? main : slides.length) - 1, first = () => (i < main ? 0 : main);
-  function paint(play) {
+  function paint() {
     slides.forEach((e, k) => { e.classList.toggle('on', k === i); e.inert = k !== i; for (const q of $$('[data-step]', e)) q.classList.toggle('in', k === i && +q.dataset.step <= step); });
-    if (i === at) show(step, play); else clips.forEach((v) => v.pause()); document.body.classList.toggle('dark', slides[i].matches('.cover'));
+    document.body.classList.toggle('dark', slides[i].matches('.cover'));
     try { history.replaceState(null, '', '#' + (i + 1)); } catch {} tell();
   }
   function go(d) {
     if (d > 0) { if (step < steps(slides[i])) step++; else if (i < last()) { i++; step = 0; } else return; }
     else if (step) step--; else if (i > first()) { i--; step = steps(slides[i]); } else return;
-    if (!t0 && d > 0) t0 = Date.now(); paint(d > 0);
+    if (!t0 && d > 0) t0 = Date.now(); paint();
   }
   const jump = (k) => { i = Math.max(0, Math.min(slides.length - 1, k)); step = 0; paint(); };
   const ask = () => { if (i < main) { back = i; jump(main); } else jump(back); };
 
-  // 직접 시연: 앱을 발표 화면 위에 띄운다
+  // 실제 프로그램: 발표 화면 위에 띄운다. 닫아도 보던 장에 그대로 있다
   const box = $('#livebox'), frame = $('#live');
-  const live = (on) => { if (on && i !== at) return; box.hidden = !on; if (on) { clips.forEach((v) => v.pause()); frame.src = D.demo + 'library.html#app=tack-weld'; frame.focus(); } else { frame.src = 'about:blank'; window.focus(); } };
-  $('[data-live]').onclick = () => live(true); $('[data-close]').onclick = () => { live(false); step = 3; paint(); };
+  const live = (on) => { box.hidden = !on; if (on) { if (!t0) t0 = Date.now(); frame.src = D.demo + (D.first || 'index.html'); frame.focus(); } else { frame.src = 'about:blank'; window.focus(); } };
+  $('[data-live]').onclick = () => live(true); $('[data-close]').onclick = () => live(false);
 
   // 발표자 창
   const mm = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
